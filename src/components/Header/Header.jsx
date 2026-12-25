@@ -1,19 +1,21 @@
 import styles from "../Header/Header.module.css";
+import profileImage from '../../assets/images/user.png'
+import logo from '../../assets/images/logo.png'
 function Header() {
   return (
     <header>
       <div>
-        <a href="">24/7 Weather</a>
-        {/* <nav> */}
+        <a href=""><img src={logo} alt="Logo" /></a>
+        <nav>
           <ul>
-            <li>Who we are</li>
-            <li>Contacts</li>
-            <li>Menu</li>
+            <li><a href="">Who we are</a></li>
+            <li><a href="">Contacts</a></li>
+            <li><a href="">Menu</a></li>
           </ul>
-        {/* </nav> */}
+        </nav>
         <div>
-          <button type="button">Sign Up</button>
-          <img src="" alt="profile_image" />
+          <button type="button"><img src={profileImage} alt="ProfileImage" /></button>
+          
         </div>
       </div>
     </header>
