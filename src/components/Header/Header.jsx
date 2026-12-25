@@ -1,21 +1,40 @@
-import styles from "../Header/Header.module.css";
-import profileImage from '../../assets/images/user.png'
-import logo from '../../assets/images/logo.png'
+import styles from "./Header.module.css";
+import profileImage from "../../assets/images/user.png";
+import logo from "../../assets/images/logo.png";
+import arrow from "../../assets/images/arrow-down.png";
+
 function Header() {
   return (
-    <header>
-      <div>
-        <a href=""><img src={logo} alt="Logo" /></a>
-        <nav>
+    <header className={styles.header}>
+      <div className={styles.container}>
+        <a href="/" className={styles.logo}>
+          <img src={logo} alt="Weather dashboard" />
+        </a>
+
+<button type="button" className={styles.menuButton}>
+  Menu
+  <img src={arrow} alt="" />
+</button>
+
+        
+        <nav className={styles.nav}>
           <ul>
             <li><a href="">Who we are</a></li>
             <li><a href="">Contacts</a></li>
             <li><a href="">Menu</a></li>
           </ul>
         </nav>
-        <div>
-          <button type="button"><img src={profileImage} alt="ProfileImage" /></button>
-          
+
+        <div className={styles.actions}>
+          <button type="button" className={styles.signUp}>
+            Sign Up
+          </button>
+
+          <div className={styles.profile}>
+            <button type="button">
+              <img src={profileImage} alt="Profile" />
+            </button>
+          </div>
         </div>
       </div>
     </header>
