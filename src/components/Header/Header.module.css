@@ -4,13 +4,10 @@
     border-bottom: #1e5b17 1px solid;
 }
 
-.container {
+.headerbox{
     display: flex;
     justify-content: space-between;
     align-items: center;
-    height: 50px;
-    padding-inline: 16px;
-
 }
 
 .logo img {
