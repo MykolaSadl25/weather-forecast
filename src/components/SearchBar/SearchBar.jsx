@@ -2,6 +2,7 @@ import { useContext, useState } from "react";
 import searchIcon from "../../assets/images/search.png";
 import { WeatherContext } from "../../context/WeatherContext";
 import style from "./SearchBar.module.css";
+// test
 function SearchBar() {
   const [search, setSearch] = useState("");
   const {searchWeather}=useContext(WeatherContext);
