@@ -6,7 +6,7 @@ import arrow from "../../assets/images/arrow-down.png";
 function Header() {
   return (
     <header className={styles.header}>
-      <div className={styles.container}>
+      <div className={`${styles.container} ${styles.headerbox}`}>
         <a href="/" className={styles.logo}>
           <img src={logo} alt="Weather dashboard" />
         </a>
