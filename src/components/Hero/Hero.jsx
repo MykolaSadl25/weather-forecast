@@ -1,4 +1,4 @@
-
+import styles from "./Hero.module.css";
 function suffix(day) {
   if (day >= 11 && day <= 13) return "th";
   if (day % 10 === 1) return "st";
@@ -20,21 +20,33 @@ function Hero({ children }) {
   //   //  return <p>{today}</p>
   // }
 
-    const now = new Date();
-  const monthYear = now.toLocaleDateString("en-US", { month: "long", year: "numeric" });
+  const now = new Date();
+  const monthYear = now.toLocaleDateString("en-US", {
+    month: "long",
+    year: "numeric",
+  });
   const weekday = now.toLocaleDateString("en-US", { weekday: "long" });
   const day = now.getDate();
   return (
-    <section>
-      <h1>Weather dashboard</h1>
+    <section className={styles.hero}>
+      <h1 className={styles.title}>Weather dashboard</h1>
 
-      <div>
-        <p>
-          Create your personal list of favorite cities and always be aware of
-          the weather.
-        </p>
-        {/* <p>October 2023 Friday, 13th</p> */}
-         <p>{`${monthYear} ${weekday}, ${day}${suffix(day)}`}</p>
+      <div className={styles.info}>
+        <div className={styles.line}></div>
+
+        <div className={styles.meta}>
+          <p className={styles.description}>
+            Create your personal list of favorite cities and always be aware of
+            the weather.
+          </p>
+
+          <div className={styles.dateInfo}>
+            <p className={styles.date}>{monthYear}</p>
+            <p className={styles.date}>
+              {`${weekday}, ${day}${suffix(day)}`}
+            </p>
+          </div>
+        </div>
       </div>
 
       {children}
