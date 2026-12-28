@@ -1,0 +1,63 @@
+import sunIcon from "../../assets/images/sunny2.png";
+import rainyIcon from "../../assets/images/rainy.png";
+import cloudyIcon from "../../assets/images/light-clouds.png";
+import reloadIcon from "../../assets/images/refresh.png";
+import heartIcon from "../../assets/images/heart.png";
+import deleteIcon from "../../assets/images/delete-icon.png";
+import style from "../CityWeatherItem/CityWeatherItem.module.css"
+import { useContext } from "react";
+import { WeatherContext } from "../../context/WeatherContext";
+let src = null;
+
+function CityWeatherItem({ id,data }) {
+  // const {handleDelete}=useContext(WeatherContext)
+  const cityTime = new Date(Date.now() + data.timezone * 1000);
+
+  const time = cityTime.toISOString().slice(11, 16);
+  const date = new Date(data.dt * 1000);
+  const formattedDate = date.toLocaleDateString("en-GB");
+  const day = date.toLocaleDateString("en-GB", {
+    weekday: "long",
+  });
+
+  switch (data.weather[0].main) {
+    case "Clouds":
+        src = cloudyIcon;
+        break;
+    case "Rain":
+        src = rainyIcon;
+        break;
+    case "Clear":
+        src = sunIcon;
+        break;
+    default:
+        break;
+  }
+
+  return (
+    <li className={style.item}>
+      <div className={style.box}>
+        <p className={style.cityName}>{data.name}</p>
+        <p className={style.country}>{data.sys.country}</p>
+      </div>
+      <h2 className={style.time}>{time}</h2>
+      <div className={style.wrapper}>
+        <p className={style.text}>Hourly Forecast</p>
+      </div>
+      <div className={style.date}>
+        <p className={style.formattedDate}>{formattedDate}</p>
+        <p className={style.line}>|</p>
+        <p className={style.day}>{day}</p>
+      </div>
+      <img className={style.img} src={src} alt={data.weather[0].main} />
+      <h2 className={style.temp}>{Math.round(data.main.temp)}&#176;C</h2>
+      <ul className={style.btnList}>
+        <li><button className={style.reload} type="button"><img className={style.icon} src={reloadIcon} alt="" /></button></li>
+        <li><button className={style.like}type="button"><img className={style.icon} src={heartIcon} alt="" /></button></li>
+        <li><button className={style.more}type="button">See More</button></li>
+        <li><button className={style.delete}type="button"><img className={style.icon} src={deleteIcon} alt="" /></button></li>
+      </ul>
+    </li>
+  );
+}
+export default CityWeatherItem;
