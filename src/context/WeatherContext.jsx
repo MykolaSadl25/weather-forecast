@@ -1,27 +1,96 @@
-import { createContext,useState } from "react";
-// test
-export const WeatherContext = createContext()
+import { createContext, useEffect, useState } from "react";
 
-export function WeatherProvider({children}){
-    const [weatherData,setWeatherData]=useState([])
-    const [query,setQuery]=useState("")
-    const [isLoading,setIsLoading]=useState(false)
-    const [error,setError]=useState(null)
-    const searchWeather = async (city)=>{
-        setIsLoading(true)
-        setError(null)
-        setQuery(city)
-        try {
-            const API_KEY=import.meta.env.WEATHER_API_KEY
-            console.log(API_KEY);
-            
-        } catch (error) {
-            
-        }
-        }
-    return(
-        <WeatherContext.Provider value={{searchWeather,weatherData,setWeatherData,query,setQuery,isLoading,setIsLoading,error,setError}}>
-            {children}
-        </WeatherContext.Provider>
-    )
+export const WeatherContext = createContext();
+
+export function WeatherProvider({ children }) {
+  const [weatherData, setWeatherData] = useState(() => {
+    const savedCities = localStorage.getItem("weatherData");
+    if (savedCities) {
+      return JSON.parse(savedCities);
+    }
+  return []
+});
+  const [query, setQuery] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState(null);
+
+  const searchWeather = async (city) => {
+    if (!city.trim()) {
+      alert("Enter the name of the city")
+      return;
+    }
+    setIsLoading(true);
+    setError(null);
+    setQuery(city);
+    const API_KEY = "724ab283c9b9ddd242536929e18861f6";
+    try {
+      const geoParams = new URLSearchParams({
+        q: city,
+        appid: "724ab283c9b9ddd242536929e18861f6",
+        limit: 1,
+      });
+      const res = await fetch(
+        `https://api.openweathermap.org/geo/1.0/direct?${geoParams}`,
+      );
+      if (!res.ok) {
+        throw new Error("An error occured when fetching weather data");
+      }
+      const cityData = await res.json();
+      if (!cityData.length) {
+        throw new Error("City not found");
+      }
+      const lon = cityData[0].lon;
+      const lat = cityData[0].lat;
+
+      const weatherParams = new URLSearchParams({
+        lat,
+        lon,
+        appid: API_KEY,
+        units: "metric",
+      });
+
+      const weatherRes = await fetch(
+        `https://api.openweathermap.org/data/2.5/weather?${weatherParams}`,
+      );
+
+      if (!weatherRes.ok) {
+        throw new Error("Failed to fetch weather data");
+      }
+      const currentWeather = await weatherRes.json();
+      setWeatherData((prev) => [...prev, currentWeather]);
+      setError(null);
+    } catch (error) {
+      setError(error.message);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  // const handleDelete = (id)=>{
+  //   const filteredWeather = weatherData.filter(item=> item.id !== id)
+  //   setWeatherData(filteredWeather)
+  // }
+
+  useEffect(()=>{
+    localStorage.setItem("weatherData",JSON.stringify(weatherData))
+  },[weatherData])
+
+  return (
+    <WeatherContext.Provider
+      value={{
+        searchWeather,
+        weatherData,
+        setWeatherData,
+        query,
+        setQuery,
+        isLoading,
+        setIsLoading,
+        error,
+        setError,
+        // handleDelete
+      }}
+    >
+      {children}
+    </WeatherContext.Provider>
+  );
 }

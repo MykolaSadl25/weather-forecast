@@ -5,9 +5,14 @@ import style from "./SearchBar.module.css";
 // test
 function SearchBar() {
   const [search, setSearch] = useState("");
-  const {searchWeather}=useContext(WeatherContext);
+  const {searchWeather,weatherData}=useContext(WeatherContext);
+  const handleSubmit = (evt)=>{
+    evt.preventDefault()
+    searchWeather(search)
+    setSearch("")
+  }
   return (
-    <form className={style.form}>
+    <form onSubmit={handleSubmit} className={style.form}>
       <input
         className={style.input}
         type="text"
