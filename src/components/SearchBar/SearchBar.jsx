@@ -5,7 +5,7 @@ import style from "./SearchBar.module.css";
 // test
 function SearchBar() {
   const [search, setSearch] = useState("");
-  const {searchWeather,weatherData}=useContext(WeatherContext);
+  const {searchWeather}=useContext(WeatherContext);
   const handleSubmit = (evt)=>{
     evt.preventDefault()
     searchWeather(search)

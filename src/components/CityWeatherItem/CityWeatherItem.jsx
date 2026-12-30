@@ -7,10 +7,11 @@ import deleteIcon from "../../assets/images/delete-icon.png";
 import style from "../CityWeatherItem/CityWeatherItem.module.css"
 import { useContext } from "react";
 import { WeatherContext } from "../../context/WeatherContext";
-let src = null;
 
-function CityWeatherItem({ id,data }) {
-  // const {handleDelete}=useContext(WeatherContext)
+function CityWeatherItem({ data }) {
+  let src = "";
+
+  const {handleDelete,reloadWeather}=useContext(WeatherContext)
   const cityTime = new Date(Date.now() + data.timezone * 1000);
 
   const time = cityTime.toISOString().slice(11, 16);
@@ -33,6 +34,7 @@ function CityWeatherItem({ id,data }) {
     default:
         break;
   }
+  
 
   return (
     <li className={style.item}>
@@ -52,10 +54,10 @@ function CityWeatherItem({ id,data }) {
       <img className={style.img} src={src} alt={data.weather[0].main} />
       <h2 className={style.temp}>{Math.round(data.main.temp)}&#176;C</h2>
       <ul className={style.btnList}>
-        <li><button className={style.reload} type="button"><img className={style.icon} src={reloadIcon} alt="" /></button></li>
+        <li><button className={style.reload} onClick={()=>reloadWeather(data.id,data)} type="button"><img className={style.icon} src={reloadIcon} alt=""/></button></li>
         <li><button className={style.like}type="button"><img className={style.icon} src={heartIcon} alt="" /></button></li>
         <li><button className={style.more}type="button">See More</button></li>
-        <li><button className={style.delete}type="button"><img className={style.icon} src={deleteIcon} alt="" /></button></li>
+        <li><button className={style.delete}type="button" onClick={()=> handleDelete(data.id)}><img className={style.icon} src={deleteIcon} alt="" /></button></li>
       </ul>
     </li>
   );

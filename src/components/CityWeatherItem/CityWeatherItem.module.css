@@ -128,10 +128,21 @@
 .reload {
   border: none;
   background-color: transparent;
+  transition: all 1000ms;
 }
+
+.reload:hover{
+  transform: rotate(360deg);
+}
+
 .like {
   border: none;
   background-color: transparent;
+  transition: all 250ms;
+}
+
+.like:hover{
+  transform: scale(1.2);
 }
 .more {
   font-weight: 500;
@@ -147,6 +158,11 @@ border: none;
 .delete{
   border: none;
   background-color: transparent;
+  transition: all 250ms;
+}
+
+.delete:hover{
+  transform: translateY(-10px);
 }
 
 .icon {
