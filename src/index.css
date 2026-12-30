@@ -31,6 +31,9 @@ h1,h2,h3,p{
     margin-right: auto;
     padding-left: 15px;
     padding-right: 15px;
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
 }
 
 @media screen and  (min-width: 480px) {
