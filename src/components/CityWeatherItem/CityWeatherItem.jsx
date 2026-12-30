@@ -11,7 +11,7 @@ import { WeatherContext } from "../../context/WeatherContext";
 function CityWeatherItem({ data }) {
   let src = "";
 
-  const {handleDelete,reloadWeather}=useContext(WeatherContext)
+  const {handleDelete,reloadWeather,handleSeeMore,isClicked,handleWeeklyForecast}=useContext(WeatherContext)
   const cityTime = new Date(Date.now() + data.timezone * 1000);
 
   const time = cityTime.toISOString().slice(11, 16);
@@ -43,8 +43,9 @@ function CityWeatherItem({ data }) {
         <p className={style.country}>{data.sys.country}</p>
       </div>
       <h2 className={style.time}>{time}</h2>
-      <div className={style.wrapper}>
-        <p className={style.text}>Hourly Forecast</p>
+      <div className={style.btnBox}>
+        <button type="button" className={`${style.btn} ${style.wrapper}`}>Hourly Forecast</button>
+        {isClicked && <button type="button" className={`${style.btn} ${style.wrapper}`} onClick={()=>handleWeeklyForecast(data)}>Weekly Forecast</button>}
       </div>
       <div className={style.date}>
         <p className={style.formattedDate}>{formattedDate}</p>
@@ -54,10 +55,10 @@ function CityWeatherItem({ data }) {
       <img className={style.img} src={src} alt={data.weather[0].main} />
       <h2 className={style.temp}>{Math.round(data.main.temp)}&#176;C</h2>
       <ul className={style.btnList}>
-        <li><button className={style.reload} onClick={()=>reloadWeather(data.id,data)} type="button"><img className={style.icon} src={reloadIcon} alt=""/></button></li>
-        <li><button className={style.like}type="button"><img className={style.icon} src={heartIcon} alt="" /></button></li>
-        <li><button className={style.more}type="button">See More</button></li>
-        <li><button className={style.delete}type="button" onClick={()=> handleDelete(data.id)}><img className={style.icon} src={deleteIcon} alt="" /></button></li>
+        <li><button className={style.reload} onClick={()=>reloadWeather(data.id,data)} type="button"><img className={style.icon} src={reloadIcon} alt="reload"/></button></li>
+        <li><button className={style.like}type="button"><img className={style.icon} src={heartIcon} alt="heart" /></button></li>
+        <li><button className={style.more}type="button" onClick={handleSeeMore}>See More</button></li>
+        <li><button className={style.delete}type="button" onClick={()=> handleDelete(data.id)}><img className={style.icon} src={deleteIcon} alt="bin" /></button></li>
       </ul>
     </li>
   );
