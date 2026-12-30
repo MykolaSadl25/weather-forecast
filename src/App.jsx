@@ -9,7 +9,7 @@ import SearchBar from "./components/SearchBar/SearchBar";
 import Loader from "./components/Loader/Loader";
 import WeatherSection from "./components/WeatherSection/WeatherSection";
 import CityWeatherList from "./components/CityWeatherList/CityWeatherList";
-
+import NewsSection from './components/NewsSection/NewsSection';
 
 function App() {
   const { isLoading } = useContext(WeatherContext);
@@ -23,6 +23,7 @@ function App() {
         {isLoading && <Loader/>}
         <CityWeatherList/>
       </WeatherSection>
+      <NewsSection/>
     </>
   );
 }
