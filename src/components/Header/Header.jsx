@@ -3,7 +3,7 @@ import profileImage from "../../assets/images/user.png";
 import logo from "../../assets/images/logo.png";
 import arrow from "../../assets/images/arrow-down.png";
 
-function Header() {
+function Header({ onOpenModal , user}) {
   return (
     <header className={styles.header}>
       <div className={`${styles.container} ${styles.headerbox}`}>
@@ -26,9 +26,13 @@ function Header() {
         </nav>
 
         <div className={styles.actions}>
-          <button type="button" className={styles.signUp}>
-            Sign Up
-          </button>
+        {user ? (
+            <span className={styles.username}>{user.username}</span>
+          ) : (
+            <button type="button" className={styles.signUp} onClick={onOpenModal}>
+              Sign Up
+            </button>
+          )}
 
           <div className={styles.profile}>
             <button type="button">
