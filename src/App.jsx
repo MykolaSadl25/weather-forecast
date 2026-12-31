@@ -1,6 +1,6 @@
 import "./App.css";
 
-import { useContext } from "react";
+import { useContext, useState } from "react";
 import { WeatherContext } from "./context/WeatherContext";
 
 import Header from "./components/Header/Header";
@@ -12,15 +12,25 @@ import CityWeatherList from "./components/CityWeatherList/CityWeatherList";
 import MoreInfo from "./components/MoreInfo/MoreInfo";
 import WeekForecast from "./components/WeekForecast/WeekForecast";
 import NewsSection from './components/NewsSection/NewsSection';
+import Model from "./components/Modal/Model";
 
 function App() {
+
+   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [user, setUser] = useState(null);
+
+  const openModal = () => setIsModalOpen(true);
+  const closeModal = () => setIsModalOpen(false);
+  const handleRegister = (userData) => setUser(userData);
+
   const { isLoading, isClicked } = useContext(WeatherContext);
   return (
     <>
-      <Header/>
+      <Header onOpenModal={openModal} user={user}/>
       <Hero>
         <SearchBar/>
       </Hero>
+      {isModalOpen && <Model onClose={closeModal} onRegister={handleRegister} />}
       <WeatherSection>
         {isLoading && <Loader/>}
         <CityWeatherList/>
