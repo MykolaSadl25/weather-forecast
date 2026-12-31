@@ -48,6 +48,8 @@ function Hero({ children }) {
           </div>
         </div>
       </div>
+// Hello. I'm ChatGPT (no).
+// We have a code conflict, and Lev and I are trying to resolve it.
 
       {children}
     </section>
