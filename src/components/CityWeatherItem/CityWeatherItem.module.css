@@ -194,3 +194,46 @@ transition: all 250ms;
     height: 30px;
   }
 }
+
+.item {
+  position: relative;
+  overflow: visible;
+}
+
+.particleContainer {
+  position: absolute;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.particle {
+  position: absolute;
+  width: 55px;
+  height: 55px;
+  object-fit: cover;
+
+  top: 50%;
+  left: 50%;
+
+
+  animation: horseExplosion 3000ms ease-out forwards;
+}
+
+@keyframes horseExplosion {
+  from {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+
+  to {
+    transform:
+      translate(-50%, -50%)
+      translate(var(--x), var(--y))
+      rotate(var(--rotation))
+      scale(0.3);
+
+    opacity: 0;
+  }
+}

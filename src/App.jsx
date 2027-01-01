@@ -23,7 +23,7 @@ function App() {
   const closeModal = () => setIsModalOpen(false);
   const handleRegister = (userData) => setUser(userData);
 
-  const { isLoading, isClicked } = useContext(WeatherContext);
+  const { isLoading, isClicked,isWeekly } = useContext(WeatherContext);
   return (
     <>
       <Header onOpenModal={openModal} user={user}/>
@@ -37,7 +37,7 @@ function App() {
       </WeatherSection>
       {isClicked && (
         <MoreInfo>
-          <WeekForecast />
+          {isWeekly && <WeekForecast />}
         </MoreInfo>
       )}
       <NewsSection/>
