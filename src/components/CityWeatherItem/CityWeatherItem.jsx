@@ -4,13 +4,16 @@ import cloudyIcon from "../../assets/images/light-clouds.png";
 import reloadIcon from "../../assets/images/refresh.png";
 import heartIcon from "../../assets/images/heart.png";
 import deleteIcon from "../../assets/images/delete-icon.png";
-import style from "../CityWeatherItem/CityWeatherItem.module.css"
-import { useContext } from "react";
+import style from "../CityWeatherItem/CityWeatherItem.module.css";
+import horseImage from "../../assets/images/horse.webp";
+
+import { useContext,useState } from "react";
 import { WeatherContext } from "../../context/WeatherContext";
 
 function CityWeatherItem({ data }) {
   let src = "";
-
+const [isDeleting, setIsDeleting] = useState(false);
+const [particles, setParticles] = useState([]);
   const {handleDelete,reloadWeather,handleSeeMore,isClicked,handleWeeklyForecast}=useContext(WeatherContext)
   const cityTime = new Date(Date.now() + data.timezone * 1000);
 
@@ -34,10 +37,50 @@ function CityWeatherItem({ data }) {
     default:
         break;
   }
+const handleDeleteAnimation = () => {
+  if (isDeleting) return;
+
+  setIsDeleting(true);
+
+  const newParticles = Array.from({ length: 24 }, (_, index) => {
+    const angle = (index / 24) * Math.PI * 2;
+    const distance = 120 + Math.random() * 150;
+
+    return {
+      id: index,
+      x: Math.cos(angle) * distance,
+      y: Math.sin(angle) * distance,
+      rotation: Math.random() * 720 - 360,
+    };
+  });
+
+  setParticles(newParticles);
+
+  setTimeout(() => {
+    handleDelete(data.id);
+  }, 750);
+};
   
 
   return (
     <li className={style.item}>
+      {isDeleting && (
+        <div className={style.particleContainer}>
+          {particles.map((particle) => (
+            <img
+              key={particle.id}
+              src={horseImage}
+              alt=""
+              className={style.particle}
+              style={{
+                "--x":` ${particle.x}px`,
+                "--y":` ${particle.y}px`,
+                "--rotation": `${particle.rotation}deg`,
+              }}
+            />
+          ))}
+        </div>
+      )}
       <div className={style.box}>
         <p className={style.cityName}>{data.name}</p>
         <p className={style.country}>{data.sys.country}</p>
@@ -58,7 +101,7 @@ function CityWeatherItem({ data }) {
         <li><button className={style.reload} onClick={()=>reloadWeather(data.id,data)} type="button"><img className={style.icon} src={reloadIcon} alt="reload"/></button></li>
         <li><button className={style.like}type="button"><img className={style.icon} src={heartIcon} alt="heart" /></button></li>
         <li><button className={style.more}type="button" onClick={handleSeeMore}>See More</button></li>
-        <li><button className={style.delete}type="button" onClick={()=> handleDelete(data.id)}><img className={style.icon} src={deleteIcon} alt="bin" /></button></li>
+        <li><button className={style.delete}type="button" onClick={handleDeleteAnimation}><img className={style.icon} src={deleteIcon} alt="bin" /></button></li>
       </ul>
     </li>
   );

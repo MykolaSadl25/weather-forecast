@@ -19,9 +19,10 @@ export function WeatherProvider({ children }) {
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState(null);
   const [isClicked, setIsClicked] = useState(false);
+  const [isWeekly,setIsWeekly]=useState(false)
   const [weekData, setWeekData] = useState([]);
 
-  // SEARCH WEATHER
+
   const searchWeather = useCallback(async (city) => {
     if (!city.trim()) {
       alert("Enter the name of the city");
@@ -84,7 +85,7 @@ export function WeatherProvider({ children }) {
     }
   }, []);
 
-  // RELOAD WEATHER
+
   const reloadWeather = useCallback(async (id, weatherData) => {
     setIsLoading(true);
     setError(null);
@@ -129,19 +130,18 @@ export function WeatherProvider({ children }) {
     }
   }, []);
 
-  // DELETE CITY
+
   const handleDelete = useCallback((id) => {
     setWeatherData((prev) =>
       prev.filter((item) => item.id !== id)
     );
   }, []);
 
-  // SEE MORE
+
   const handleSeeMore = useCallback(() => {
     setIsClicked((prev) => !prev);
   }, []);
 
-  // WEEKLY FORECAST
   const handleWeeklyForecast = useCallback(async (data) => {
     setIsLoading(true);
     setError(null);
@@ -173,15 +173,14 @@ export function WeatherProvider({ children }) {
       setError(error.message);
     } finally {
       setIsLoading(false);
+      setIsWeekly(prev=>!prev)
     }
   }, []);
 
-  // LOCAL STORAGE
   useEffect(() => {
     localStorage.setItem("weatherData", JSON.stringify(weatherData));
   }, [weatherData]);
 
-  // MEMOISED CONTEXT VALUE
   const contextValue = useMemo(() => ({
     searchWeather,
     weatherData,
@@ -199,6 +198,7 @@ export function WeatherProvider({ children }) {
     weekData,
     setWeekData,
     handleWeeklyForecast,
+    isWeekly
   }), [
     searchWeather,
     weatherData,
