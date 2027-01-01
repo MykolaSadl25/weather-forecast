@@ -1,10 +1,15 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat+Alternates:wght@400;500;600;700&display=swap');
+
 .header {
+    position: relative;
+    z-index: 2;
     background-color: #ffffff;
     width: 100%;
-    border-bottom: #1e5b17 1px solid;
+    font-family: 'Montserrat Alternates', sans-serif;
+
 }
 
-.headerbox{
+.headerbox {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -16,6 +21,8 @@
     width: auto;
 }
 
+
+
 .menuButton {
     display: flex;
     align-items: center;
@@ -26,12 +33,92 @@
     cursor: pointer;
 }
 
+
 .nav,
 .actions,
 .signUp,
 .profile {
     display: none;
 }
+
+
+
+.mobileMenu {
+position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    padding: 30px;
+    background: linear-gradient(
+    to bottom,
+    #16130c 0%,
+    #e6e6e6f5 100%
+);
+    box-sizing: border-box;
+    z-index: 3;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Mobile navigation */
+
+.mobileMenu nav {
+    display: block;
+}
+
+.mobileMenu ul {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 30px;
+
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.mobileMenu a {
+    font-weight: 500;
+    font-size: 10px;
+    color: #000;
+}
+
+.mobileMenu .actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.mobileMenu .profile {
+    display: block;
+}
+
+.mobileMenu .profile img {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.mobileMenu .signUp {
+    display: block;
+    padding: 8px 16px;
+    border: none;
+    border-radius: 10px;
+    background: #FFB36C;
+    cursor: pointer;
+}
+
+.mobileMenu .profile button {
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+}
+
+/* Desktop */
 
 @media (min-width: 768px) {
     .container {
@@ -44,6 +131,10 @@
     }
 
     .menuButton {
+        display: none;
+    }
+
+    .mobileMenu {
         display: none;
     }
 
